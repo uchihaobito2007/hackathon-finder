@@ -1,0 +1,75 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .card-hover-effect { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover-effect:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-lg">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-white"><span class="text-indigo-400">Hack</span>Finder</div>
+            <nav>
+                <a href="#" class="px-3 py-2 text-gray-300 hover:text-indigo-400">Home</a>
+                <a href="#find" class="px-3 py-2 text-gray-300 hover:text-indigo-400">Find Hackathons</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="py-20 bg-gray-900 text-center">
+        <div class="container mx-auto px-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight mb-4">Find Your Next Great Challenge</h1>
+            <p class="text-lg text-gray-400 mb-8">Team up with friends from anywhere. Discover, join, and conquer hackathons together.</p>
+            <a href="#find" class="bg-indigo-500 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-600 transition duration-300">Start Exploring</a>
+        </div>
+    </section>
+
+    <!-- Main -->
+    <main id="find" class="container mx-auto px-6 py-12">
+        <h2 class="text-3xl font-bold text-center mb-10 text-white">Upcoming Hackathons</h2>
+
+        <!-- Filters -->
+        <div class="mb-6 p-6 bg-gray-800 rounded-lg shadow-md flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="flex-1 w-full md:w-1/2 relative">
+                <input id="searchInput" type="text" placeholder="Search by name or keyword..." class="w-full bg-gray-700 border-2 border-gray-600 text-white rounded-lg py-2 px-4 focus:outline-none focus:border-indigo-500">
+                <svg class="w-5 h-5 absolute right-3 top-2.5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+            </div>
+
+            <div class="flex gap-3 items-center">
+                <select id="modeFilter" class="bg-gray-700 border-2 border-gray-600 text-white rounded-lg py-2 px-3 focus:outline-none">
+                    <option value="all">All Modes</option>
+                    <option value="Online">Online</option>
+                    <option value="In-Person">In-Person</option>
+                </select>
+
+                <select id="eligibilityFilter" class="bg-gray-700 border-2 border-gray-600 text-white rounded-lg py-2 px-3 focus:outline-none">
+                    <option value="all">All Eligibilities</option>
+                    <option value="Open to All">Open to All</option>
+                    <option value="Students Only">Students Only</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Hackathon grid -->
+        <div id="hackathon-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        <div id="no-results" class="text-center py-10 text-gray-400 text-xl hidden"><p>No hackathons found matching your criteria. Try a different search!</p></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-12">
+        <div class="container mx-auto px-6 py-6 text-center text-gray-400"><p>&copy; 2025 HackFinder. Built to bring innovators together.</p></div>
+    </footer>
+
+    <script src="fr.js" defer></script>
+</body>
+</html>
